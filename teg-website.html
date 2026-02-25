@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trader Education Growth — Built Correctly</title>
+<meta name="description" content="We help consistently profitable traders design and build education businesses that match their competence. Positioning, messaging, offers, and systems — built correctly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0b;
+    --bg2: #111113;
+    --bg3: #18181b;
+    --surface: #1c1c20;
+    --border: #27272a;
+    --border-light: #3f3f46;
+    --text: #fafafa;
+    --text-mid: #a1a1aa;
+    --text-dim: #71717a;
+    --accent: #c8a04a;
+    --accent-dim: #a6842e;
+    --accent-glow: rgba(200,160,74,0.08);
+    --red: #dc2626;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg); color: var(--text);
+    line-height: 1.6; overflow-x: hidden;
+  }
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:100;
+    background: rgba(10,10,11,0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  nav.scrolled { background: rgba(10,10,11,0.95); }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2rem;
+  }
+  .logo {
+    font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em;
+    color: var(--text);
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .logo-mark {
+    width: 32px; height: 32px; border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 0.75rem; color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a {
+    color: var(--text-mid); text-decoration: none; font-size: 0.85rem;
+    font-weight: 500; letter-spacing: 0.02em; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    background: var(--accent) !important; color: var(--bg) !important;
+    padding: 0.55rem 1.4rem !important; font-weight: 600 !important;
+    font-size: 0.8rem !important; letter-spacing: 0.04em !important;
+    text-transform: uppercase;
+  }
+  .nav-cta:hover { background: var(--accent-dim) !important; }
+  .mobile-toggle { display:none; background:none; border:none; color:var(--text); cursor:pointer; font-size:1.4rem; }
+  .mobile-menu { display:none; }
+
+  section { padding: 6rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .container-sm { max-width: 800px; margin: 0 auto; }
+
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding-top: 5rem; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(200,160,74,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 2; }
+  .hero-label {
+    display: inline-block;
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 2rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid rgba(200,160,74,0.25);
+    background: rgba(200,160,74,0.05);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+    font-weight: 700; line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.8rem; max-width: 750px;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero-sub {
+    font-size: 1.1rem; color: var(--text-mid);
+    max-width: 580px; line-height: 1.75; margin-bottom: 2.5rem;
+  }
+  .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block; padding: 0.9rem 2.2rem;
+    background: var(--accent); color: var(--bg);
+    font-weight: 700; font-size: 0.82rem;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: all 0.25s;
+  }
+  .btn-primary:hover { background: #d4ad55; transform: translateY(-1px); }
+  .btn-secondary {
+    display: inline-block; padding: 0.9rem 2.2rem;
+    background: transparent; color: var(--text-mid);
+    font-weight: 600; font-size: 0.82rem;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none; border: 1px solid var(--border);
+    transition: all 0.25s;
+  }
+  .btn-secondary:hover { border-color: var(--text-mid); color: var(--text); }
+  .hero-divider {
+    margin-top: 4rem; padding-top: 3rem;
+    border-top: 1px solid var(--border);
+  }
+  .hero-philosophy {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-style: italic;
+    color: var(--text-mid); max-width: 500px;
+    line-height: 1.6;
+  }
+  .hero-philosophy strong { color: var(--accent); font-style: normal; }
+
+  .problem { background: var(--bg2); }
+  .problem-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; margin-top: 3.5rem; align-items: start;
+  }
+  .problem-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem; font-style: italic;
+    color: var(--text); line-height: 1.5;
+    border-left: 2px solid var(--accent);
+    padding-left: 1.5rem; margin-bottom: 2rem;
+  }
+  .problem-text {
+    color: var(--text-mid); font-size: 0.95rem; line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+  .problem-list { list-style: none; }
+  .problem-list li {
+    padding: 0.9rem 0; border-bottom: 1px solid var(--border);
+    color: var(--text-mid); font-size: 0.95rem;
+    display: flex; align-items: flex-start; gap: 0.75rem;
+  }
+  .problem-list li::before {
+    content: '\2014'; color: var(--accent); font-weight: 700; flex-shrink: 0;
+  }
+
+  .reframe { border-bottom: 1px solid var(--border); }
+  .reframe-inner {
+    max-width: 720px; margin: 0 auto; text-align: center;
+  }
+  .reframe-inner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700; line-height: 1.35;
+    margin-bottom: 1.5rem;
+  }
+  .reframe-inner h2 em { font-style: italic; color: var(--accent); }
+  .reframe-body {
+    font-size: 1rem; color: var(--text-mid); line-height: 1.85;
+    margin-bottom: 1rem;
+  }
+  .reframe-highlight {
+    font-size: 0.95rem; color: var(--text);
+    font-weight: 600; margin-top: 2rem;
+    padding: 1.2rem 1.8rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .build-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.5rem; margin-top: 3.5rem;
+  }
+  .build-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2.5rem; position: relative;
+    transition: all 0.35s;
+  }
+  .build-card:hover {
+    border-color: var(--accent);
+    background: rgba(200,160,74,0.03);
+    transform: translateY(-2px);
+  }
+  .build-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 700;
+    color: rgba(200,160,74,0.12);
+    position: absolute; top: 1.2rem; right: 1.5rem; line-height: 1;
+  }
+  .build-title {
+    font-weight: 700; font-size: 1.05rem;
+    margin-bottom: 0.8rem; letter-spacing: -0.01em;
+  }
+  .build-desc { font-size: 0.92rem; color: var(--text-mid); line-height: 1.7; }
+
+  .partner { background: var(--bg2); }
+  .partner-layout {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; margin-top: 3rem; align-items: center;
+  }
+  .partner-text { font-size: 0.95rem; color: var(--text-mid); line-height: 1.85; }
+  .partner-text p { margin-bottom: 1.2rem; }
+  .partner-text strong { color: var(--text); font-weight: 600; }
+  .partner-list { list-style: none; margin-top: 1.5rem; }
+  .partner-list li {
+    font-size: 0.92rem; color: var(--text-mid);
+    padding: 0.6rem 0; display: flex; gap: 0.7rem; align-items: flex-start;
+  }
+  .partner-list li::before { content: '\2192'; color: var(--accent); flex-shrink: 0; font-weight: 600; }
+  .partner-box {
+    border: 1px solid var(--border); padding: 3rem;
+    background: var(--bg);
+  }
+  .partner-box-label {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem;
+  }
+  .partner-split {
+    display: grid; grid-template-columns: 1fr auto 1fr;
+    gap: 1.5rem; align-items: center;
+  }
+  .partner-split-divider {
+    width: 1px; height: 80px; background: var(--border);
+  }
+  .partner-role-label {
+    font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase;
+    letter-spacing: 0.1em; margin-bottom: 0.6rem;
+  }
+  .partner-role-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700; line-height: 1.4;
+  }
+
+  .contrast-section { }
+  .contrast-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2rem; margin-top: 3.5rem;
+  }
+  .contrast-col { padding: 2.5rem; border: 1px solid var(--border); }
+  .contrast-col.bad { border-color: rgba(220,38,38,0.2); background: rgba(220,38,38,0.02); }
+  .contrast-col.good { border-color: rgba(200,160,74,0.3); background: rgba(200,160,74,0.02); }
+  .contrast-label {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  .contrast-col.bad .contrast-label { color: var(--red); }
+  .contrast-col.good .contrast-label { color: var(--accent); }
+  .contrast-items { list-style: none; }
+  .contrast-items li {
+    font-size: 0.92rem; color: var(--text-mid);
+    padding: 0.65rem 0; border-bottom: 1px solid var(--border);
+    display: flex; gap: 0.6rem; align-items: flex-start;
+  }
+  .contrast-items li:last-child { border-bottom: none; }
+  .contrast-col.bad .contrast-items li::before { content: '\2715'; color: var(--red); font-weight: 700; flex-shrink:0; }
+  .contrast-col.good .contrast-items li::before { content: '\2014'; color: var(--accent); font-weight: 700; flex-shrink:0; }
+
+  .offers-bg { background: var(--bg2); }
+  .offers-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2rem; margin-top: 3.5rem;
+  }
+  .offer-card {
+    border: 1px solid var(--border); padding: 3rem;
+    display: flex; flex-direction: column;
+    position: relative; background: var(--bg);
+  }
+  .offer-card.featured {
+    border-color: var(--accent); background: var(--accent-glow);
+  }
+  .offer-badge {
+    position: absolute; top: -1px; right: 2rem;
+    background: var(--accent); color: var(--bg);
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 0.35rem 0.8rem;
+  }
+  .offer-name {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 0.8rem;
+  }
+  .offer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;
+  }
+  .offer-desc { font-size: 0.92rem; color: var(--text-mid); line-height: 1.7; margin-bottom: 1.5rem; }
+  .offer-details { list-style: none; margin-bottom: 2rem; flex-grow: 1; }
+  .offer-details li {
+    font-size: 0.88rem; color: var(--text-mid);
+    padding: 0.5rem 0; display: flex; gap: 0.6rem; align-items: flex-start;
+  }
+  .offer-details li::before { content: '\2192'; color: var(--accent); flex-shrink: 0; }
+  .offer-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700; margin-bottom: 1.5rem;
+  }
+  .offer-price span { font-size: 0.85rem; color: var(--text-dim); font-family: 'Inter', sans-serif; font-weight: 400; }
+
+  .qualify { background: var(--bg2); }
+  .qualify-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3rem; margin-top: 3rem;
+  }
+  .qualify-col h3 {
+    font-size: 0.95rem; font-weight: 700;
+    margin-bottom: 1.5rem; padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .qualify-col h3.yes { color: var(--accent); }
+  .qualify-col h3.no { color: var(--text-dim); }
+  .qualify-list { list-style: none; }
+  .qualify-list li {
+    font-size: 0.9rem; color: var(--text-mid);
+    padding: 0.55rem 0; display: flex; gap: 0.6rem; align-items: flex-start;
+  }
+
+  .process-steps { margin-top: 3.5rem; display: flex; flex-direction: column; }
+  .step {
+    display: grid; grid-template-columns: 80px 1fr;
+    gap: 2rem; padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border); align-items: start;
+  }
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 700; color: rgba(200,160,74,0.2);
+    text-align: center;
+  }
+  .step-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 0.5rem; }
+  .step-desc { font-size: 0.92rem; color: var(--text-mid); line-height: 1.7; }
+
+  .faq { background: var(--bg2); }
+  .faq-list { margin-top: 3rem; }
+  .faq-item { border-bottom: 1px solid var(--border); cursor: pointer; }
+  .faq-q {
+    padding: 1.4rem 0;
+    display: flex; justify-content: space-between; align-items: center;
+    font-weight: 600; font-size: 0.95rem;
+  }
+  .faq-q span { transition: transform 0.3s; color: var(--text-dim); }
+  .faq-item.open .faq-q span { transform: rotate(45deg); }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s; }
+  .faq-item.open .faq-a { max-height: 300px; padding-bottom: 1.4rem; }
+  .faq-a p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.75; }
+
+  .final-cta {
+    text-align: center; background: var(--bg);
+    padding: 8rem 2rem; position: relative;
+  }
+  .final-cta::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(200,160,74,0.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .final-line {
+    margin-top: 3rem;
+    font-size: 0.82rem; color: var(--text-dim); font-style: italic;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem; text-align: center;
+    font-size: 0.78rem; color: var(--text-dim);
+  }
+  footer a { color: var(--text-dim); text-decoration: none; }
+  footer a:hover { color: var(--text-mid); }
+
+  .section-label {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 1.2rem;
+  }
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 700; line-height: 1.2;
+    margin-bottom: 1.2rem; letter-spacing: -0.01em;
+  }
+  .section-heading em { font-style: italic; color: var(--accent); }
+  .section-sub {
+    font-size: 1.02rem; color: var(--text-mid);
+    max-width: 600px; line-height: 1.75;
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .mobile-toggle { display: block; }
+    .mobile-menu.open {
+      display: flex; flex-direction: column;
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--bg); z-index: 200;
+      justify-content: center; align-items: center; gap: 1.5rem;
+    }
+    .mobile-menu a {
+      color: var(--text); text-decoration: none;
+      font-size: 1.2rem; font-weight: 600;
+    }
+    .mobile-close {
+      position: absolute; top: 1.2rem; right: 1.5rem;
+      background: none; border: none; color: var(--text);
+      font-size: 1.8rem; cursor: pointer;
+    }
+    .problem-grid, .build-grid, .contrast-grid,
+    .offers-grid, .qualify-grid, .partner-layout { grid-template-columns: 1fr; }
+    .partner-split { grid-template-columns: 1fr; gap: 1rem; }
+    .partner-split-divider { width: 80px; height: 1px; margin: 0 auto; }
+    section { padding: 4rem 1.2rem; }
+    .step { grid-template-columns: 50px 1fr; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-mark">TEG</div>
+      Trader Education Growth
+    </div>
+    <div class="nav-links">
+      <a href="#problem">The Problem</a>
+      <a href="#approach">Approach</a>
+      <a href="#partnership">Partnership</a>
+      <a href="#offers">Work Together</a>
+      <a href="#faq">FAQ</a>
+      <a href="#cta" class="nav-cta">Get Started</a>
+    </div>
+    <button class="mobile-toggle" onclick="document.getElementById('mob').classList.add('open')">&#9776;</button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mob">
+  <button class="mobile-close" onclick="this.parentElement.classList.remove('open')">&#10005;</button>
+  <a href="#problem" onclick="this.parentElement.classList.remove('open')">The Problem</a>
+  <a href="#approach" onclick="this.parentElement.classList.remove('open')">Approach</a>
+  <a href="#partnership" onclick="this.parentElement.classList.remove('open')">Partnership</a>
+  <a href="#offers" onclick="this.parentElement.classList.remove('open')">Work Together</a>
+  <a href="#faq" onclick="this.parentElement.classList.remove('open')">FAQ</a>
+  <a href="#cta" class="btn-primary" onclick="this.parentElement.classList.remove('open')">Get Started</a>
+</div>
+
+<section class="hero">
+  <div class="container hero-content">
+    <div class="hero-label">For Consistently Profitable Traders Who Teach</div>
+    <h1>Your trading is structured.<br>Your education <em>isn't.</em></h1>
+    <p class="hero-sub">You trade with precision. You teach with conviction. But the business around it &#8212; the positioning, the messaging, the offers, the systems &#8212; was never properly designed. That's what I fix.</p>
+    <div class="hero-buttons">
+      <a href="#cta" class="btn-primary">Let's Talk</a>
+      <a href="#approach" class="btn-secondary">How This Works</a>
+    </div>
+    <div class="hero-divider">
+      <p class="hero-philosophy">Trading requires precision.<br><strong>So does building authority.</strong></p>
+    </div>
+  </div>
+</section>
+
+<section class="problem" id="problem">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">The Problem</div>
+      <h2 class="section-heading">Real track records. Improvised businesses.</h2>
+    </div>
+    <div class="problem-grid">
+      <div class="reveal">
+        <p class="problem-quote">"The trading side is clean. The business side isn't."</p>
+        <p class="problem-text">You can be a legitimately skilled trader and still have an education business that feels improvised. Communities built without strategic positioning. Mentorships that attract the wrong level of student. Systems that don't do justice to serious trading experience.</p>
+        <p class="problem-text">The problem isn't your skill. It's that the business was never deliberately designed &#8212; so everything underperforms your actual competence.</p>
+      </div>
+      <div class="reveal">
+        <ul class="problem-list">
+          <li>Positioning that doesn't reflect the level you operate at</li>
+          <li>Messaging that attracts confusion instead of commitment</li>
+          <li>Content that takes too much time and doesn't convert</li>
+          <li>Offers that are loose and underpriced</li>
+          <li>Students who aren't at the level you want to work with</li>
+          <li>Revenue that doesn't match your trading ability</li>
+          <li>An education arm that feels reactive, not coordinated</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reframe">
+  <div class="container">
+    <div class="reframe-inner reveal">
+      <div class="section-label">The False Assumption</div>
+      <h2>When growth slows down, the instinct is to be <em>louder.</em><br>That's the wrong fix.</h2>
+      <p class="reframe-body">Post more. Push harder. Get more visibility. But exposure doesn't fix misalignment &#8212; it magnifies it. If the positioning is unclear, you attract confusion. If the offer is loose, you attract low commitment. If the communication lacks sharpness, authority never fully lands.</p>
+      <div class="reframe-highlight">The answer isn't more volume. It's better design.</div>
+    </div>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="container">
+    <div class="reveal" style="text-align:center;max-width:700px;margin:0 auto;">
+      <div class="section-label">What Gets Built</div>
+      <h2 class="section-heading">Deliberate construction.<br>Not marketing noise.</h2>
+      <p class="section-sub" style="margin:0 auto;">Serious trader education requires design. Every piece &#8212; positioning, messaging, content, offers, enrollment &#8212; working together as one coordinated system.</p>
+    </div>
+    <div class="build-grid">
+      <div class="build-card reveal">
+        <div class="build-num">01</div>
+        <div class="build-title">Clear Positioning</div>
+        <p class="build-desc">How you're perceived in the market. We define exactly who you are, who you're for, and why you're different &#8212; so your authority lands immediately and you stop attracting the wrong people.</p>
+      </div>
+      <div class="build-card reveal">
+        <div class="build-num">02</div>
+        <div class="build-title">Precise Messaging</div>
+        <p class="build-desc">Communication built with sharpness and intent. Every piece of content, every touchpoint, every word reflects the level you actually operate at &#8212; and filters for students who match it.</p>
+      </div>
+      <div class="build-card reveal">
+        <div class="build-num">03</div>
+        <div class="build-title">Offer Architecture</div>
+        <p class="build-desc">Education offers designed for leverage, not just delivery. Structured pricing, clear value, defined outcomes &#8212; so you convert at higher rates without selling aggressively.</p>
+      </div>
+      <div class="build-card reveal">
+        <div class="build-num">04</div>
+        <div class="build-title">Content &amp; Enrollment Systems</div>
+        <p class="build-desc">A defined path from attention to enrollment. Content that attracts with purpose, a funnel that moves people deliberately, and execution that is coordinated &#8212; not reactive.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="partner" id="partnership">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">The Partnership</div>
+      <h2 class="section-heading">You trade. You teach.<br>I build and run the <em>business.</em></h2>
+    </div>
+    <div class="partner-layout">
+      <div class="reveal">
+        <div class="partner-text">
+          <p>This isn't consulting where you get a strategy document and figure it out alone. I take responsibility for the business side of your education &#8212; and partner with you to build it correctly.</p>
+          <p><strong>I take ownership of:</strong></p>
+        </div>
+        <ul class="partner-list">
+          <li>How you're positioned in the market</li>
+          <li>How you're perceived by potential students</li>
+          <li>How your content attracts the right people</li>
+          <li>How your offers convert without aggressive selling</li>
+          <li>How the entire system functions together</li>
+        </ul>
+      </div>
+      <div class="partner-box reveal">
+        <div class="partner-box-label">The Division</div>
+        <div class="partner-split">
+          <div>
+            <div class="partner-role-label">You</div>
+            <div class="partner-role-text">Trade.<br>Teach.<br>Be the expert.</div>
+          </div>
+          <div class="partner-split-divider"></div>
+          <div>
+            <div class="partner-role-label">Me</div>
+            <div class="partner-role-text">Design it.<br>Build it.<br>Run it.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contrast-section">
+  <div class="container">
+    <div class="reveal" style="text-align:center;max-width:700px;margin:0 auto;">
+      <div class="section-label">The Distinction</div>
+      <h2 class="section-heading">Not louder. <em>Better designed.</em></h2>
+    </div>
+    <div class="contrast-grid">
+      <div class="contrast-col bad reveal">
+        <div class="contrast-label">What this isn't</div>
+        <ul class="contrast-items">
+          <li>Flashy lifestyle marketing</li>
+          <li>A content agency or ad service</li>
+          <li>"Post more and hope" strategies</li>
+          <li>Scarcity manipulation or hype</li>
+          <li>Generic online business advice</li>
+          <li>Anything that makes you look like every other trader</li>
+        </ul>
+      </div>
+      <div class="contrast-col good reveal">
+        <div class="contrast-label">What this is</div>
+        <ul class="contrast-items">
+          <li>Deliberate positioning that commands respect</li>
+          <li>Messaging that filters for serious students</li>
+          <li>Offers designed for leverage and premium pricing</li>
+          <li>Content strategy built with intent, not volume</li>
+          <li>A coordinated system from attention to enrollment</li>
+          <li>A partner who builds it to match your competence</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="offers-bg" id="offers">
+  <div class="container">
+    <div class="reveal" style="text-align:center;max-width:700px;margin:0 auto;">
+      <div class="section-label">Work Together</div>
+      <h2 class="section-heading">Two ways to start.</h2>
+      <p class="section-sub" style="margin:0 auto;">Everything begins with understanding where your education business actually stands &#8212; and what needs to be designed differently.</p>
+    </div>
+    <div class="offers-grid">
+      <div class="offer-card reveal">
+        <div class="offer-name">Starting Point</div>
+        <h3 class="offer-title">Diagnostic Session</h3>
+        <p class="offer-desc">A 90-minute deep-dive into your current positioning, messaging, offers, and systems. You'll walk away with a clear picture of what's misaligned and a prioritized roadmap to fix it.</p>
+        <ul class="offer-details">
+          <li>90-minute diagnostic session</li>
+          <li>Written roadmap with priorities</li>
+          <li>Positioning &amp; offer gap analysis</li>
+          <li>Clear next steps</li>
+        </ul>
+        <div class="offer-price">$500 &#8211; $1,500 <span>/ based on scope</span></div>
+        <a href="#cta" class="btn-secondary" style="text-align:center;">Request Session</a>
+      </div>
+      <div class="offer-card featured reveal">
+        <div class="offer-badge">Full Partnership</div>
+        <div class="offer-name">Core Program</div>
+        <h3 class="offer-title">Build &amp; Run</h3>
+        <p class="offer-desc">12&#8211;16 weeks of hands-on partnership. I design and build the full business side of your education &#8212; positioning, messaging, content strategy, offer architecture, and enrollment systems.</p>
+        <ul class="offer-details">
+          <li>Full positioning design</li>
+          <li>Messaging &amp; content strategy</li>
+          <li>Offer restructuring &amp; pricing</li>
+          <li>Enrollment system build</li>
+          <li>Ongoing execution partnership</li>
+        </ul>
+        <div class="offer-price">$8,000 &#8211; $20,000 <span>/ based on scope</span></div>
+        <a href="#cta" class="btn-primary" style="text-align:center;display:block;">Apply Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="qualify">
+  <div class="container">
+    <div class="reveal" style="text-align:center;max-width:700px;margin:0 auto;">
+      <div class="section-label">Fit</div>
+      <h2 class="section-heading">This is for a specific person.</h2>
+    </div>
+    <div class="qualify-grid reveal">
+      <div class="qualify-col">
+        <h3 class="yes">&#8594; This is for you if:</h3>
+        <ul class="qualify-list">
+          <li>You're consistently profitable with real, verifiable results</li>
+          <li>You've started teaching &#8212; mentorship, course, community, signals</li>
+          <li>You know your education business could operate at a higher level</li>
+          <li>You refuse to dilute your standards for growth</li>
+          <li>You want a partner who builds it correctly, not motivation</li>
+          <li>You're ready to invest in doing this professionally</li>
+        </ul>
+      </div>
+      <div class="qualify-col">
+        <h3 class="no">&#8594; This is not for you if:</h3>
+        <ul class="qualify-list">
+          <li>You're not yet consistently profitable as a trader</li>
+          <li>You want quick-fix hacks or viral content tricks</li>
+          <li>You're looking for someone to run your social media</li>
+          <li>You're comfortable with hype-driven marketing</li>
+          <li>You want advice, not someone who takes ownership</li>
+          <li>You're not willing to invest in building this properly</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="container">
+    <div class="reveal" style="text-align:center;max-width:700px;margin:0 auto;">
+      <div class="section-label">Process</div>
+      <h2 class="section-heading">How it works.</h2>
+    </div>
+    <div class="process-steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <div>
+          <div class="step-title">Conversation</div>
+          <div class="step-desc">We talk. I learn about your trading background, your education business, what's working, and what feels off. I assess whether this is a genuine fit &#8212; if it's not, I'll tell you directly.</div>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <div>
+          <div class="step-title">Diagnostic</div>
+          <div class="step-desc">A deep-dive into your positioning, messaging, offers, and systems. I identify exactly what's misaligned and map out what needs to be redesigned. You leave with a clear, prioritized roadmap.</div>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <div>
+          <div class="step-title">Build</div>
+          <div class="step-desc">If we move to the full partnership, I design and build every element &#8212; positioning, messaging, content strategy, offer architecture, enrollment systems. Hands-on, alongside you, over 12&#8211;16 weeks.</div>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <div>
+          <div class="step-title">Run</div>
+          <div class="step-desc">You come out with an education business that matches your competence. Positioning that commands respect, offers that convert, systems that work &#8212; and a partner who keeps it running.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="container-sm">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-label">Questions</div>
+      <h2 class="section-heading">Before you ask.</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q">Is this a marketing agency? <span>+</span></div>
+        <div class="faq-a"><p>No. I don't run ads, manage social media, or produce content for you. I design the entire business side of your education &#8212; positioning, messaging, offers, systems &#8212; and partner with you to build and run it. The distinction matters.</p></div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q">Will this make me look like those Instagram traders? <span>+</span></div>
+        <div class="faq-a"><p>The entire point is the opposite. Everything I build is designed to separate you from hype-driven educators. You should look like exactly what you are &#8212; a serious, competent trader who teaches professionally. Not a promoter.</p></div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q">I don't think I need marketing help. <span>+</span></div>
+        <div class="faq-a"><p>You probably don't &#8212; not in the way most people mean it. This isn't about marketing tactics. It's about designing your education business so the positioning, messaging, offers, and systems all work together deliberately. That's a design problem, not a marketing problem.</p></div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q">What if I'm only making $5k/month from education? <span>+</span></div>
+        <div class="faq-a"><p>That's within range. If you're consistently profitable as a trader and have started teaching in any form, the question isn't where your revenue is now &#8212; it's whether your competence justifies a properly designed business around it. If it does, the revenue follows the design.</p></div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q">Is this going to feel gimmicky? <span>+</span></div>
+        <div class="faq-a"><p>If it did, I'd have failed. Everything is built to feel precise, deliberate, and professional. No hype, no manipulation, no scarcity tactics. If you've rejected every other service for feeling off-brand, this will feel different.</p></div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q">Do I need to change my brand? <span>+</span></div>
+        <div class="faq-a"><p>Not necessarily. I'm not replacing your identity &#8212; I'm designing the business around it properly. Your voice stays. Your standards stay. What changes is how everything is positioned, structured, and coordinated so it actually performs at the level your trading does.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta" id="cta">
+  <div class="container-sm" style="position:relative;z-index:2;">
+    <div class="reveal">
+      <div class="section-label">Next Step</div>
+      <h2 class="section-heading" style="max-width:650px;margin:0 auto 1rem;">If you're going to teach,<br><em>build it like a professional.</em></h2>
+      <p class="section-sub" style="margin:0 auto 2.5rem;text-align:center;">Your trading is already at the level. Let's design an education business that matches it.</p>
+      <a href="#" class="btn-primary">Start a Conversation &#8594;</a>
+      <p class="final-line">This is for consistently profitable traders only. Application required.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+    <div class="logo" style="font-size:0.9rem;">
+      <div class="logo-mark" style="width:26px;height:26px;font-size:0.6rem;">TEG</div>
+      Trader Education Growth
+    </div>
+    <div>&#169; 2026 Trader Education Growth. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+var obs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }});
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
+window.addEventListener('scroll', function() {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+});
+</script>
+</body>
+</html>
